@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTR Security Mission</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap');
+
+        /* 蓝白亮色主题定义 */
+        :root {
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --primary-blue: #0055cc;
+            --light-blue: #e0f0ff;
+            --text-dark: #2c3e50;
+            --text-muted: #6c7a89;
+            --success-green: #28a745;
+            --accent-red: #e74c3c;
+            --border-color: #d1d9e6;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 85, 204, 0.1);
+            padding: 30px 40px;
+            box-sizing: border-box;
+        }
+
+        /* 标题部分 */
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* 第一部分：简报与视频 (左右布局) */
+        .briefing-section {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: stretch;
+        }
+
+        .video-container {
+            flex: 1;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mission-details {
+            flex: 1;
+            background: var(--light-blue);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .mission-details h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-blue);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mission-details ul {
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+
+        .mission-details li { margin-bottom: 10px; }
+        .highlight { font-weight: bold; color: var(--primary-blue); }
+
+        /* 进度条 */
+        .progress-wrapper {
+            margin-bottom: 30px;
+        }
+        
+        .progress-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--primary-blue);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: var(--border-color);
+            border-radius: 20px;
+            height: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--primary-blue);
+            background-image: linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent);
+            background-size: 1rem 1rem;
+            transition: width 1s ease-in-out;
+        }
+
+        /* 核心互动区 (左右布局) */
+        .action-section {
+            display: flex;
+            gap: 40px;
+            background: #f8fafd;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        /* 左侧：Poe 链接 */
+        .link-area {
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 2px dashed var(--border-color);
+            padding-right: 20px;
+        }
+
+        .arrow {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            animation: bounce 1s infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes bounce { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-10px); } 
+        }
+
+        .poe-button {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 18px 30px;
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 85, 204, 0.4);
+            display: inline-block;
+            width: 80%;
+        }
+
+        .poe-button:hover {
+            background-color: #003d99;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 85, 204, 0.6);
+        }
+
+        .chat-instruction {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* 右侧：密码框 */
+        .code-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .code-box {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .code-box.locked { opacity: 0.5; pointer-events: none; background: #f0f4f8; }
+        .code-box.completed { border-color: var(--success-green); background: #e8f5e9; }
+
+        .code-box-left { flex: 1; }
+        .code-box-left h4 { margin: 0 0 8px 0; font-family: 'Montserrat', sans-serif; color: var(--text-dark); }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        input[type="text"]:focus { outline: none; border-color: var(--primary-blue); }
+
+        .submit-btn {
+            background: var(--text-dark);
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover { background: var(--primary-blue); }
+
+        .success-mark {
+            display: none;
+            color: var(--success-green);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* 入口覆盖层 & 隐藏音乐播放器 */
+        audio { display: none; }
+        #start-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95); z-index: 100;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .start-btn {
+            font-size: 1.5rem; padding: 15px 40px; background: var(--primary-blue); color: white; border: none; border-radius: 8px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: bold; box-shadow: 0 4px 15px rgba(0, 85, 204, 0.3); transition: 0.3s;
+        }
+        .start-btn:hover { background: #003d99; transform: scale(1.05); }
+
+    </style>
+</head>
+<body>
+
+<!-- 用户点击后初始化音乐和界面 -->
+<div id="start-overlay">
+    <h1 style="font-size: 3rem; margin-bottom: 20px;">MTR SECURITY TRAINING</h1>
+    <p style="font-size: 1.2rem; color: #666; margin-bottom: 30px;">Please put on your headphones. Click to initialize.</p>
+    <button class="start-btn" onclick="initMission()">START MISSION</button>
+</div>
+
+<!-- 老师提醒：将下面的 src 换成你自己准备的背景音乐文件 (mp3) -->
+<audio id="bgm" loop>
+    <source src="your_suspense_music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    
+    <!-- 头部标题 -->
+    <div class="header">
+        <h1>MTR COMMAND CENTER</h1>
+        <p class="subtitle">Junior Agent Training: Case File Reconstruction</p>
+    </div>
+
+    <!-- 简报与视频区 -->
+    <div class="briefing-section">
+        <!-- 视频容器 (老师提醒：将 src 换成你的简报视频文件) -->
+        <div class="video-container">
+            <video id="briefing-video" controls poster="poster_image.jpg">
+                <source src="your_video_file.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <!-- 任务目标说明 -->
+        <div class="mission-details">
+            <h3>🛡️ MISSION BRIEFING</h3>
+            <p>Welcome, Junior Agent. I am <strong>Commander DATA</strong>. A case file was lost, and I need your help to reconstruct it using 4 security images.</p>
+            <ul>
+                <li><strong>Your Goal:</strong> Learn the <span class="highlight">"Show, Not Tell"</span> writing protocol.</li>
+                <li><strong>How:</strong> Describe the suspects using their <strong>Face 👀, Body 🧍, and Actions 🏃</strong>.</li>
+                <li><strong>Your Task:</strong> Open the Chat Terminal, analyze the pictures with me, and collect 4 Secret Codes to restore the system.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 进度条 -->
+    <div class="progress-wrapper">
+        <div class="progress-title">SYSTEM RESTORATION PROGRESS: <span id="progress-text">0%</span></div>
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- 核心互动区：链接与密码框 -->
+    <div class="action-section">
+        
+        <!-- 左侧：Poe 链接 -->
+        <div class="link-area">
+            <div class="arrow">⬇</div>
+            <a href="https://poe.com/Bot_shownottell1" target="_blank" class="poe-button">
+                🤖 OPEN CHAT TERMINAL
+            </a>
+            <div class="chat-instruction">
+                <p><strong>INSTRUCTIONS:</strong></p>
+                <p>1. Click to open Commander DATA in a new tab.</p>
+                <p>2. Type <strong>'Ready!'</strong> to begin the chat.</p>
+                <p>3. Do NOT close this page. Bring the Secret Codes back here to unlock progress.</p>
+            </div>
+        </div>
+
+        <!-- 右侧：四个密码输入框 -->
+        <div class="code-area">
+            
+            <!-- Picture 1 -->
+            <div id="box-1" class="code-box">
+                <div class="code-box-left">
+                    <h4>🔓 Picture 1 Code</h4>
+                    <input type="text" id="code-1" placeholder="Enter Code...">
+                </div>
+                <button id="btn-1" class="submit-btn" onclick="verifyCode(1, 'AGENT25')">VERIFY</button>
+                <div id="success-1" class="success-mark">✅ GRANTED</div>
+            </div>
+
+            <!-- Picture 2 -->
+            <div id="box-2" class="code-box locked">
+                <div class="code-box-left">
+                    <h4>🔒 Picture 2 Code</h4>
+                    <input type="text" id="code-2" placeholder="Enter Code...">
+                </div>
+                <button id="btn-2" class="submit-btn" onclick="verifyCode(2, 'KIND26')">VERIFY</button>
+                <div id="success-2" class="success-mark">✅ GRANTED</div>
+            </div>
+
+            <!-- Picture 3 -->
+            <div id="box-3" class="code-box locked">
+                <div class="code-box-left">
+                    <h4>🔒 Picture 3 Code</h4>
+                    <input type="text" id="code-3" placeholder="Enter Code...">
+                </div>
+                <button id="btn-3" class="submit-btn" onclick="verifyCode(3, 'WARN27')">VERIFY</button>
+                <div id="success-3" class="success-mark">✅ GRANTED</div>
+            </div>
+
+            <!-- Picture 4 -->
+            <div id="box-4" class="code-box locked">
+                <div class="code-box-left">
+                    <h4>🔒 Picture 4 Final Code</h4>
+                    <input type="text" id="code-4" placeholder="Enter Code...">
+                </div>
+                <button id="btn-4" class="submit-btn" onclick="verifyCode(4, 'AG45BEST')">VERIFY</button>
+                <div id="success-4" class="success-mark">✅ RESTORED</div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentProgress = 0;
+
+    // 1. 初始化任务并播放背景音乐
+    function initMission() {
+        document.getElementById('start-overlay').style.display = 'none';
+        
+        // 播放背景音乐 (音量设置为 15%，安静的背景音)
+        let bgm = document.getElementById('bgm');
+        bgm.volume = 0.15; 
+        bgm.play().catch(e => console.log("Music play blocked by browser, but mission continues."));
+    }
+
+    // 2. 验证密码逻辑
+    function verifyCode(level, correctCode) {
+        let inputField = document.getElementById(`code-${level}`);
+        // 自动去除空格并将输入转为大写
+        let userInput = inputField.value.trim().toUpperCase(); 
+
+        if (userInput === correctCode) {
+            // 隐藏输入框和按钮，显示打勾标志
+            inputField.style.display = 'none';
+            document.getElementById(`btn-${level}`).style.display = 'none';
+            document.getElementById(`success-${level}`).style.display = 'block';
+            
+            // 改变框的样式
+            let currentBox = document.getElementById(`box-${level}`);
+            currentBox.classList.add('completed');
+            currentBox.querySelector('h4').innerText = `✅ Picture ${level} Decrypted`;
+
+            // 更新整体进度条
+            currentProgress += 25;
+            document.getElementById('progress-bar').style.width = currentProgress + '%';
+            document.getElementById('progress-text').innerText = currentProgress + '%';
+
+            // 解锁下一个密码框
+            let nextLevel = level + 1;
+            if (nextLevel <= 4) {
+                let nextBox = document.getElementById(`box-${nextLevel}`);
+                nextBox.classList.remove('locked');
+                nextBox.querySelector('h4').innerText = `🔓 Picture ${nextLevel} Code`;
+            } else {
+                // 如果是第四关完成了，延迟 1 秒弹出最终胜利
+                setTimeout(() => {
+                    alert("🎖️ MISSION ACCOMPLISHED! 🎖️\n\nThe MTR Database is 100% restored.\nExcellent 'Show, Not Tell' skills, Agent!\n\nPlease hand your physical Case File to your teacher.");
+                }, 800);
+            }
+        } else {
+            // 密码错误，输入框变红警告
+            inputField.style.borderColor = "var(--accent-red)";
+            inputField.style.color = "var(--accent-red)";
+            alert("❌ ERROR: Invalid Code. Please check your AI terminal chat again.");
+            setTimeout(() => {
+                inputField.style.borderColor = "#ccc";
+                inputField.style.color = "var(--text-dark)";
+                inputField.value = "";
+            }, 1500);
+        }
+    }
+</script>
+
+</body>
+</html>
